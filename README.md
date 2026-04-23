@@ -45,40 +45,49 @@ Larger sizes (2K, 4K) scale proportionally.
 
 ---
 
-## 🚀 Install
+## 🚀 Install — 3 steps
 
 ### Step 1 — Get your OpenAI API key
 
 1. Go to https://platform.openai.com/api-keys
 2. Click **Create new secret key**
-3. Copy it (starts with `sk-…`) and save somewhere safe
+3. Copy it (starts with `sk-…`) and save somewhere safe — you'll paste it in step 3
 
 ### Step 2 — Complete Organization Verification (see warning above)
 
-### Step 3 — Set the API key as an environment variable
+### Step 3 — One prompt does everything
 
-```bash
-# macOS / Linux
-export OPENAI_API_KEY=sk-your-key-here
-
-# Windows PowerShell
-$env:OPENAI_API_KEY="sk-your-key-here"
-```
-
-Tip: add this to your shell profile (`.zshrc`, `.bashrc`, or PowerShell profile) so it persists.
-
-### Step 4 — Install the skill via Claude Code
-
-Paste this into a Claude Code conversation:
+Paste this into Claude Code and **replace `YOUR_KEY_HERE` with your actual key from step 1**:
 
 ```
-Install the gpt2-image skill from https://github.com/guyaga/10d10s-bonus-gpt2-image and run `npm install openai --prefix ~/.claude/skills/gpt2-image` to install the SDK. Then verify it works by generating a test image: a photorealistic beige coffee mug on a wooden table, save to test-mug.png.
+Install the gpt2-image skill from https://github.com/guyaga/10d10s-bonus-gpt2-image. My OpenAI API key is: YOUR_KEY_HERE. Please save this key as a permanent environment variable on my system (OPENAI_API_KEY) so it persists across all terminals and projects. Then run `npm install openai --prefix ~/.claude/skills/gpt2-image` to install the SDK. Finally, verify it works by generating a test image: a photorealistic beige coffee mug on a wooden table, save to test-mug.png.
 ```
 
 Claude will:
 1. Clone this repo into `~/.claude/skills/gpt2-image/`
-2. Install the OpenAI SDK
-3. Run a test generation to confirm everything works
+2. Save your API key as a persistent env var (`setx` on Windows, `.zshrc`/`.bashrc` on macOS/Linux) — works in every project, forever
+3. Install the OpenAI SDK
+4. Generate a test coffee mug to confirm everything works
+
+> **Why paste the key into the prompt?** Claude saves it as a permanent OS environment variable on your local machine only — the key never leaves your computer. After this one-time setup, the skill works in every project without ever re-pasting the key.
+
+### (Optional) Manual setup for the terminal-inclined
+
+If you'd rather set the env var yourself:
+
+```bash
+# macOS / Linux — add to ~/.zshrc or ~/.bashrc
+export OPENAI_API_KEY=sk-your-key-here
+
+# Windows PowerShell — persistent via setx
+setx OPENAI_API_KEY "sk-your-key-here"
+```
+
+Then paste this shorter prompt into Claude Code:
+
+```
+Install the gpt2-image skill from https://github.com/guyaga/10d10s-bonus-gpt2-image and run `npm install openai --prefix ~/.claude/skills/gpt2-image` to install the SDK. Then verify by generating a test image of a coffee mug, save to test-mug.png.
+```
 
 ---
 
